@@ -1,0 +1,26 @@
+<h3>Assignments</h3>
+
+<div class="card p-3 my-3" ng-repeat="a in s.assignments | orderBy:'due'">
+  <div class="d-flex justify-content-between">
+    <div>
+      <strong>{{a.title}}</strong>
+      <div class="small text-muted">{{a.course}} | Due: {{a.due}}</div>
+    </div>
+    <span class="badge align-self-start"
+          ng-class="{'bg-success':a.status=='Graded','bg-info':a.status=='Submitted','bg-warning text-dark':a.status=='Pending'}">
+      {{a.status}}
+    </span>
+  </div>
+
+  <div ng-if="a.status=='Pending'" class="mt-2">
+    <form ng-submit="submit(a)" novalidate>
+      <div class="input-group">
+        <input class="form-control" placeholder="Enter Student ID (STU8812)" ng-model="a.sid" required>
+        <button class="btn btn-danger" ng-disabled="!a.sid">Submit</button>
+      </div>
+      <small class="text-danger" ng-if="a.err">{{a.err}}</small>
+    </form>
+  </div>
+
+  <div ng-if="a.status=='Graded'" class="mt-2 small text-success">Grade: {{a.grade}}/100 — {{a.feedback}}</div>
+</div>

@@ -1,0 +1,11 @@
+<h3>Grade Report</h3>
+<p>Cumulative GPA: <strong>{{s.gpa() | number:2}} / 4.00</strong></p>
+
+<table class="table table-bordered bg-white">
+  <thead><tr><th>Course</th><th>Assignment</th><th>Score</th><th>Letter</th></tr></thead>
+  <tbody>
+    <tr ng-repeat="a in s.assignments | filter:{status:'Graded'}">
+      <td>{{a.course}}</td><td>{{a.title}}</td><td>{{a.grade}}</td><td>{{a.grade | letter}}</td>
+    </tr>
+  </tbody>
+</table>

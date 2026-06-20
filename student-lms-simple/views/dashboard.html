@@ -1,0 +1,23 @@
+<h3>Welcome, {{s.student.name}}</h3>
+<p class="text-muted">ID: {{s.student.id}} | CGPA: {{s.gpa() | number:2}}</p>
+
+<div class="row g-3 my-2">
+  <div class="col-6 col-md-3"><div class="card p-3 text-center"><h4>{{s.activeCount()}}</h4><small>Active Courses</small></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3 text-center"><h4>{{s.pendingCount()}}</h4><small>Pending Tasks</small></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3 text-center"><h4>{{s.gpa() | number:2}}</h4><small>CGPA</small></div></div>
+  <div class="col-6 col-md-3"><div class="card p-3 text-center"><h4>{{s.courses.length}}</h4><small>Total Courses</small></div></div>
+</div>
+
+<h5 class="mt-4">My Courses</h5>
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-4" ng-repeat="c in s.courses | filter:{enrolled:true}">
+    <div class="card p-3">
+      <strong>{{c.title}}</strong>
+      <small class="text-muted">{{c.instructor}}</small>
+      <div class="progress my-2" style="height:8px;">
+        <div class="progress-bar bg-danger" ng-style="{width:c.progress+'%'}"></div>
+      </div>
+      <small>{{c.progress}}% complete</small>
+    </div>
+  </div>
+</div>

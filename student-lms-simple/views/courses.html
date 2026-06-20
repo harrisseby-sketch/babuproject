@@ -1,0 +1,22 @@
+<h3>Courses</h3>
+<input class="form-control my-2" placeholder="Search courses..." ng-model="q">
+<select class="form-select w-auto mb-3" ng-model="statusFilter">
+  <option value="">All</option>
+  <option value="true">Enrolled</option>
+  <option value="false">Available</option>
+</select>
+
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-4" ng-repeat="c in s.courses | filter:q | filter:byStatus">
+    <div class="card p-3 h-100">
+      <strong>{{c.title}}</strong>
+      <small class="text-muted">{{c.instructor}}</small>
+      <p class="small mt-2">{{c.desc}}</p>
+      <div ng-if="c.enrolled" class="progress my-2" style="height:8px;">
+        <div class="progress-bar bg-danger" ng-style="{width:c.progress+'%'}"></div>
+      </div>
+      <button class="btn btn-sm btn-outline-danger mt-auto" ng-if="!c.enrolled" ng-click="s.enroll(c)">Enroll</button>
+      <span class="badge bg-success mt-auto" ng-if="c.enrolled">Enrolled</span>
+    </div>
+  </div>
+</div>
